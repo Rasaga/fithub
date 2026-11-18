@@ -1,0 +1,40 @@
+
+services:
+  activity-db:
+    image: postgres:17-alpine
+    container_name: fithub-activity-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: activity_db
+      POSTGRES_USER: fithub
+      POSTGRES_PASSWORD: ${ACTIVITY_DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - activity-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fithub -d activity_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+  activity-service:
+    build:
+      context: ./services/activity-service
+      dockerfile: Dockerfile
+    image: fithub/activity-service:0.1.0
+    container_name: fithub-activity-service
+    restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://activity-db:5432/activity_db
+      SPRING_DATASOURCE_USERNAME: fithub
+      SPRING_DATASOURCE_PASSWORD: ${ACTIVITY_DB_PASSWORD}
+      SERVER_PORT: 8081
+    ports:
+      - "8081:8081"
+    depends_on:
+      activity-db:
+        condition: service_healthy
+
+volumes:
+  activity-db-data:
+
