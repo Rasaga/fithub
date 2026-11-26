@@ -1,4 +1,4 @@
-package com.fithub.activity_service;
+package com.fithub.activityservice;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

@@ -1,4 +1,4 @@
-package com.fithub.activity_service;
+package com.fithub.activityservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
